@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Lua Editor</title>
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: monospace;
+      text-align: center;
+    }
+    textarea {
+      width: 90%;
+      height: 400px;
+      margin-top: 20px;
+      background: #1e293b;
+      color: #38bdf8;
+      border: none;
+      padding: 10px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px;
+      background: #38bdf8;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Lua Dosya Editörü</h2>
+
+<input type="file" id="fileInput" accept=".lua">
+<br>
+
+<textarea id="editor"></textarea>
+<br>
+
+<button onclick="downloadFile()">Kaydet</button>
+
+<script>
+document.getElementById("fileInput").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    document.getElementById("editor").value = e.target.result;
+  };
+
+  reader.readAsText(file);
+});
+
+function downloadFile() {
+  const text = document.getElementById("editor").value;
+  const blob = new Blob([text], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "edited.lua";
+  a.click();
+}
+</script>
+
+</body>
+</html>
